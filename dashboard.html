@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>Welcome to Student Dashboard</h1>
+
+    <h2>Student Details</h2>
+
+    <div class="profile-section">
+        <h3>My Profile</h3>
+
+        <p>Name: Indhumathi</p>
+        <p>Student ID: student123</p>
+        <p>Course: Data Analytics</p>
+        <p>Status: Active</p>
+
+        <button onclick="editProfile()">Edit Profile</button>
+        <p id="profileMessage"></p>
+    </div>
+
+    <h2>My Performance</h2>
+
+    <div class="attendance-section">
+        <h3>Attendance Details</h3>
+        <p>Total Classes: 100</p>
+        <p>Attended Classes: 90</p>
+        <p>Attendance: 90%</p>
+        
+<h3>Attendance Chart</h3>
+
+<div style="background:#ddd; width:100%; border-radius:10px;">
+    <div style="background:#22c55e; width:90%; padding:8px 0; border-radius:10px; text-align:center; color:white;">
+        90%
+    </div>
+</div>
+
+<p>Present: 90 Classes</p>
+<p>Absent: 10 Classes</p>
+    </div>
+
+    <div class="marks-section">
+        <h3>My Marks Details</h3>
+        <p>English: 85</p>
+        <p>Computer Science: 90</p>
+        <p>Mathematics: 80</p>
+        <p>Total Marks: 255 / 300</p>
+        <p>Percentage: 85%</p>
+        <h3>Marks Performance Chart</h3>
+
+<p>English - 85</p>
+<div style="background:#ddd; width:100%;">
+    <div style="background:#2563eb; width:85%; padding:8px 0; color:white; text-align:center;">
+        85%
+    </div>
+</div>
+
+<p>Computer Science - 90</p>
+<div style="background:#ddd; width:100%;">
+    <div style="background:#16a34a; width:90%; padding:8px 0; color:white; text-align:center;">
+        90%
+    </div>
+</div>
+
+<p>Mathematics - 80</p>
+<div style="background:#ddd; width:100%;">
+    <div style="background:#f59e0b; width:80%; padding:8px 0; color:white; text-align:center;">
+        80%
+    </div>
+</div>
+    </div>
+<button onclick="downloadReport()">
+    Download Marks Report
+</button>
+    <button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+function editProfile() {
+    let name = prompt("Enter your name:");
+    let course = prompt("Enter your course:");
+
+    if (name && course) {
+        document.getElementById("profileMessage").innerText =
+            "Welcome, " + name + " | Course: " + course;
+    }
+}
+function downloadReport() {
+    let report = `Student Marks Report
+
+Name: Indhumathi
+Student ID: student123
+English: 85
+Computer Science: 90
+Mathematics: 80
+Total Marks: 255/300
+Percentage: 85%`;
+
+    let file = new Blob([report], {
+        type: "text/plain"
+    });
+
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "Student_Marks_Report.txt";
+    link.click();
+    URL.revokeObjectURL(link.href);
+}
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

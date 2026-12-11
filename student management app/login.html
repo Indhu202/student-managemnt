@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard">
+<h1>Admin Login</h1>
+<form id="loginForm">
+  <input type="text" id="username" placeholder="Username" required><br><br>
+  <input type="password" id="password" placeholder="Password" required><br><br>
+  <button type="submit">Login</button>
+</form>
+<p id="msg" style="color:red;"></p>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  // Fixed Username & Password
+  if (user === "admin" && pass === "1234") {
+    alert("Login Successful!");
+    localStorage.setItem("isLoggedIn", "true");
+    window.location.href = "dashboard.html"; // Dashboard ku pogum
+  } else {
+    document.getElementById("msg").innerText = "Invalid Username or Password!";
+  }
+});
+</script>
+</body>
+</html>

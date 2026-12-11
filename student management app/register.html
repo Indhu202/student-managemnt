@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard">
+<h1>Student Registration</h1>
+<form id="registrationForm">
+  <input type="text" id="name" placeholder="Student Name" required><br><br>
+  <input type="text" id="studentID" placeholder="Student ID" required><br><br>
+  <input type="email" id="email" placeholder="Email" required><br><br>
+  <input type="text" id="phone" placeholder="Phone Number" required><br><br>
+  <input type="text" id="course" placeholder="Course Name" required><br><br>
+  <button type="submit">Register</button>
+</form>
+<p id="result"></p>
+</div>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let studentID = document.getElementById("studentID").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let course = document.getElementById("course").value.trim();
+
+  let students = JSON.parse(localStorage.getItem("students")) || [];
+
+  students.push({
+    name: name,
+    studentID: studentID,
+    email: email,
+    phone: phone,
+    course: course
+  });
+
+  localStorage.setItem("students", JSON.stringify(students));
+  document.getElementById("registrationForm").reset();
+  document.getElementById("result").innerText = "Registered Successfully!";
+});
+</script>
+</body>
+</html>

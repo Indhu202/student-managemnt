@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard">
+<h1>Welcome Admin!</h1>
+<h2 id="count">Total Students: 0</h2>
+<br>
+<button onclick="window.location.href='register.html'">Add New Student</button>
+<button onclick="window.location.href='students.html'">View Students</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<script>
+// Login pannama vara koodadhu
+if (localStorage.getItem("isLoggedIn") !== "true") {
+  window.location.href = "login.html";
+}
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+document.getElementById("count").innerText = "Total Students: " + students.length;
+
+function logout() {
+  localStorage.removeItem("isLoggedIn");
+  window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

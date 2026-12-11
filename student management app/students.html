@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>Student Registration Details</h1>
+
+    <input type="text" id="search"
+    placeholder="Search Name or Student ID">
+
+    <table border="1" width="100%" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Name</th>
+                <th>Student ID</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Course</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+
+    </table>
+
+    <h2>Edit Student Details</h2>
+
+    <form id="editForm">
+
+        <input type="text" id="editName"
+        placeholder="Student Name" required>
+
+        <input type="text" id="editID"
+        placeholder="Student ID" readonly>
+
+        <input type="email" id="editEmail"
+        placeholder="Email" required>
+
+        <input type="tel" id="editPhone"
+        placeholder="Phone" required>
+
+        <input type="text" id="editCourse"
+        placeholder="Course" required>
+
+        <button type="submit">Update Details</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+let students = JSON.parse(
+    localStorage.getItem("students")
+) || [];
+
+let editIndex = -1;
+
+function displayStudents(data) {
+
+    let table = document.getElementById("studentTable");
+
+    table.innerHTML = "";
+
+    data.forEach(function(student) {
+
+        let index = students.indexOf(student);
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = index + 1;
+        row.insertCell(1).innerText = student.name;
+        row.insertCell(2).innerText = student.studentID;
+        row.insertCell(3).innerText = student.email;
+        row.insertCell(4).innerText = student.phone;
+        row.insertCell(5).innerText = student.course;
+
+        let action = row.insertCell(6);
+
+        let editBtn = document.createElement("button");
+        editBtn.innerText = "Edit";
+
+        editBtn.onclick = function() {
+            editStudent(index);
+        };
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+
+        deleteBtn.onclick = function() {
+
+            if(confirm("Delete this student?")) {
+
+                students.splice(index, 1);
+
+                localStorage.setItem(
+                    "students",
+                    JSON.stringify(students)
+                );
+
+                searchStudents();
+            }
+        };
+
+        action.appendChild(editBtn);
+        action.appendChild(deleteBtn);
+
+    });
+
+    if(data.length === 0) {
+        table.innerHTML =
+        '<tr><td colspan="7">No students found</td></tr>';
+    }
+
+}
+
+function editStudent(index) {
+
+    editIndex = index;
+
+    let student = students[index];
+
+    document.getElementById("editName").value = student.name;
+    document.getElementById("editID").value = student.studentID;
+    document.getElementById("editEmail").value = student.email;
+    document.getElementById("editPhone").value = student.phone;
+    document.getElementById("editCourse").value = student.course;
+
+    document.getElementById("message").innerText =
+    "Now you can edit student details.";
+
+}
+
+document.getElementById("editForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if(editIndex === -1) return;
+
+    students[editIndex].name =
+    document.getElementById("editName").value;
+
+    students[editIndex].email =
+    document.getElementById("editEmail").value;
+
+    students[editIndex].phone =
+    document.getElementById("editPhone").value;
+
+    students[editIndex].course =
+    document.getElementById("editCourse").value;
+
+    localStorage.setItem(
+        "students",
+        JSON.stringify(students)
+    );
+
+    editIndex = -1;
+
+    document.getElementById("editForm").reset();
+
+    document.getElementById("message").innerText =
+    "Student details updated successfully!";
+
+    searchStudents();
+
+});
+
+function searchStudents() {
+
+    let value = document.getElementById("search")
+    .value.toLowerCase();
+
+    let filtered = students.filter(function(student) {
+
+        return student.name.toLowerCase().includes(value) ||
+        student.studentID.toLowerCase().includes(value);
+
+    });
+
+    displayStudents(filtered);
+
+}
+
+document.getElementById("search")
+.addEventListener("input", searchStudents);
+
+displayStudents(students);
+
+</script>
+
+</body>
+</html>
